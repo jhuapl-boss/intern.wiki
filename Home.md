@@ -1,1 +1,1 @@
-Welcome to the ndio wiki!
+See the links at right for more information.
