@@ -1,3 +1,5 @@
+These scripts are available in the root of the repo. (Probably they should move someday?)
+
 # `stylecheck`
 This script uses `pep8` and `pydocstyle` to check that the current directory adheres to the styleguide requirements of this repository. If your local code passes `stylecheck`, there's no good reason that it should fail to pass Pull Request status checks! (If you're finding otherwise, get in touch!)
 
