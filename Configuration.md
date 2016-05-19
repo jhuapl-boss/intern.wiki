@@ -1,6 +1,18 @@
-# ndio The Boss Configuration
+# ndio - The Boss Configuration
 
-When working with the Boss, ndio uses an INI style config file as provided by Python's configparser module. The config file has a separate section for each ndio service. Currently, those sections are:
+When working with the Boss, ndio uses an INI style config file as provided by Python's configparser module. By default, the Remote class will look in `~/.ndio/ndio.cfg` for configuration. Alternatively, a config file may be passed to the Remote class during construction. 
+
+```python
+import ndio.remote.boss.remote import Remote
+
+# Create a remote configured by ~/.ndio/ndio.cfg.
+rem = Remote()
+
+# Create a remote configured with a custom config file.
+rem2 = Remote('custom.cfg')
+```
+
+The config file has a separate section for each ndio service. Currently, those sections are:
 
 * Project Service
 * Metadata Service
