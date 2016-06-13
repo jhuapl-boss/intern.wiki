@@ -1,4 +1,4 @@
-# ndio - Access Control for Your Data
+# Access Control for Your Data
 
 ## Introduction
 

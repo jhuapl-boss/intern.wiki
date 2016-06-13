@@ -1,4 +1,4 @@
-# ndio Setup for the Boss
+# Setup for the Boss
 
 ## Installation
 

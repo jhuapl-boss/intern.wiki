@@ -1,4 +1,4 @@
-# ndio - Creating Your Data Hierarchy
+# Creating Your Data Hierarchy
 
 ## The Boss Data Model and ndio Resources
 
