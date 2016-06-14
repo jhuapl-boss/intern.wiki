@@ -48,7 +48,7 @@ coord_frame = CoordinateFrameResource(
 coord_frame = rmt.project_create(coord_frame)
 
 experiment = ExperimentResource(
-    'Mouse 17', 'JHUAPL',
+    'Mouse17', 'JHUAPL',
     description='First viable mouse', coord_frame=coord_frame.id,
     num_hierarchy_levels=1, hierarchy_method='near_iso')
 rmt.project_create(experiment)
@@ -59,11 +59,11 @@ creating a layer because a layer is linked to at least one channel.
 
 ```python
 channel = ChannelResource(
-    'EM', 'JHUAPL', 'Mouse 17', description='EM data channel', datatype='uint16')
+    'EM', 'JHUAPL', 'Mouse17', description='EM data channel', datatype='uint16')
 channel = rmt.project_create(channel)
 
 layer = LayerResource(
-    'Algorithm1', 'JHUAPL', 'Mouse 17', description='1st experimental classifier',
+    'Algorithm1', 'JHUAPL', 'Mouse17', description='1st experimental classifier',
     datatype='uinit16', channels=[channel.id])
 rmt.project_create(layer)
 ```
