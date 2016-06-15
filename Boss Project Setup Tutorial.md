@@ -33,15 +33,17 @@ rmt.project_create(collection)
 ```
 
 Note that the coordinate frame resource returned by
-rmt.project_create() is saved.  The ID of the coordinate frame is needed
+`rmt.project_create()` is saved.  The ID of the coordinate frame is needed
 when creating an experiment.  The ID isn't known until after the coordinate
 frame is created.
+
+Also, keep in mind that coordinate frames do not allow negative numbers.
 
 ```python
 coord_frame = CoordinateFrameResource(
     'JHUAPLFrame', description='JHUAPL Standard Coordinate Frame',
-    x_start=-100, x_stop=100,
-    y_start=-100, y_stop=100,
+    x_start=0, x_stop=100,
+    y_start=0, y_stop=100,
     z_start=0, z_stop=50,
     x_voxel_size=1, y_voxel_size=1, z_voxel_size=1,
     voxel_unit='nanometers')
