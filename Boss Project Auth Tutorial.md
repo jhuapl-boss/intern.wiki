@@ -9,7 +9,7 @@ at least one of those groups contains the permission that matches the operation
 the user wishes to perform.
 
 By default, a group has no permissions to a resource until permissions are
-explicitly assigned.  The exception is the resource creator's special group.  
+explicitly assigned.  The exception is the resource creator's special group.
 This special group is automatically created for each new user when their
 account is created.  This "owner" group has full permissions to that resource.
 
