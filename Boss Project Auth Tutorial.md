@@ -13,8 +13,8 @@ explicitly assigned.  The exception is the resource creator's special group.
 This special group is automatically created for each new user when their
 account is created.  This "owner" group has full permissions to that resource.
 
-**Note** that only a user who has the resource-manager role or the admin role
-has the privileges to perform the actions in this tutorial.
+**Note** that only a user who has the `resource-manager` role or the `admin`
+role has the privileges to perform the actions in this tutorial.
 
 ## Permissions
 

@@ -2,9 +2,9 @@
 
 ## The Boss Data Model and ndio Resources
 
-ndio has resource classes that map directly to the objects in the Boss data
-model.  The Boss specific resources are defined in the submodule
-`ndio.ndresource.boss.resource`.
+ndio has resource classes that map directly to the objects in the [Boss data
+model](https://docs.theboss.io/docs/data-model).  The Boss specific resources
+are defined in the submodule `ndio.ndresource.boss.resource`.
 
 * `CollectionResource`
 * `ExperimentResource`
