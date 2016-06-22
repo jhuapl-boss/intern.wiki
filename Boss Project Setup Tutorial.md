@@ -66,7 +66,7 @@ channel = rmt.project_create(channel)
 
 layer = LayerResource(
     'Algorithm1', 'JHUAPL', 'Mouse17', description='1st experimental classifier',
-    datatype='uinit16', channels=[channel.id])
+    datatype='uint16', channels=[channel.id])
 rmt.project_create(layer)
 ```
 
