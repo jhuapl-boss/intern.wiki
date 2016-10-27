@@ -5,8 +5,8 @@ Assuming data was uploaded as described in the
 tutorial, this tutorial shows how that data can be pulled down to a client.
 
 ```python
-﻿from ndio.remote.boss.remote import Remote
-from ndio.ndresource.boss.resource import *
+from ndio.remote.boss import BossRemote
+from ndio.resource.boss.resource import *
 import numpy
 
 rmt = Remote()
@@ -15,7 +15,7 @@ COLL_NAME = 'JHUAPL'
 EXP_NAME = 'Mouse17'
 CHAN_NAME = 'EM2'
 
-chan = ChannelResource(CHAN_NAME, COLL_NAME, EXP_NAME)
+chan = ChannelResource(CHAN_NAME, COLL_NAME, EXP_NAME, 'image')
 
 # Ranges use the Python convention where the number after the : is the stop
 # value.  Thus, x_rng specifies x values where: 0 <= x < 8.

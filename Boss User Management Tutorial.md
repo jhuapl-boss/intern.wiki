@@ -22,10 +22,10 @@ First, let's create a new user.  We'll also retrieve the user's data after
 creation to demonstrate how and to show what the returned data looks like.
 
 ```python
-from ndio.remote.boss.remote import Remote
-from ndio.ndresource.boss.resource import *
+from ndio.remote.boss import BossRemote
+from ndio.resource.boss.resource import *
 
-rmt = Remote()
+rmt = BossRemote()
 
 user = 'jdoe'
 rmt.user_add(user, 'John', 'Doe', 'jd@me.com', 'secure_password')

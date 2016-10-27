@@ -25,13 +25,13 @@ You will be redirected to the Keycloak login page.  Click on the Register link. 
 By default, the `Remote` class will look in `~/.ndio/ndio.cfg` for configuration.  The format of the config file is INI style as provided by Python's `configparser` module.  Alternatively, a config file may be passed to the `Remote` class during construction.
 
 ```python
-import ndio.remote.boss.remote import Remote
+import ndio.remote.boss import BossRemote
 
 # Create a remote configured by ~/.ndio/ndio.cfg.
-rem = Remote()
+rem = BossRemote()
 
 # Create a remote configured with a custom config file.
-rem2 = Remote('custom.cfg')
+rem2 = BossRemote('custom.cfg')
 ```
 
 The config file has a separate section for each ndio service. Currently, those sections are:

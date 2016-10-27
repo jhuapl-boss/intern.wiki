@@ -15,18 +15,18 @@ This tutorial uses the collection and experiment shown in the
 tutorial.
 
 ```python
-﻿from ndio.remote.boss.remote import Remote
-from ndio.ndresource.boss.resource import *
+﻿from ndio.remote.boss import BossRemote
+from ndio.resource.boss.resource import *
 import numpy
 
-rmt = Remote()
+rmt = BossRemote()
 
 COLL_NAME = 'JHUAPL'
 EXP_NAME = 'Mouse17'
 CHAN_NAME = 'EM2'
 
 # Create a new channel that uses uint16 data.
-chan_setup = ChannelResource(CHAN_NAME, COLL_NAME, EXP_NAME, datatype='uint16')
+chan_setup = ChannelResource(CHAN_NAME, COLL_NAME, EXP_NAME, 'image', datatype='uint16')
 chan = rmt.project_create(chan_setup)
 
 # Ranges use the Python convention where the number after the : is the stop

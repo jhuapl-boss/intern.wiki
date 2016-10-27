@@ -11,10 +11,10 @@ First, begin with the standard import statements and an instance of the
 Boss' `Remote` class.
 
 ```python
-from ndio.remote.boss.remote import Remote
-from ndio.ndresource.boss.resource import *
+from ndio.remote.boss import BossRemote
+from ndio.resource.boss.resource import *
 
-rmt = Remote()
+rmt = BossRemote()
 ```
 Since we already created these resources, we can instantiate the
 corresponding resource classes with the bare minimum arguments.  The
@@ -23,8 +23,8 @@ bare minimum is the resource's name and the names of any parents.
 ```python
 collection = CollectionResource('JHUAPL')
 experiment = ExperimentResource('Mouse17', 'JHUAPL')
-channel = ChannelResource('EM', 'JHUAPL', 'Mouse17')
-layer = LayerResource('Algorithm1', 'JHUAPL', 'Mouse17')
+channel = ChannelResource('EM', 'JHUAPL', 'Mouse17', 'image')
+layer = ChannelResource('Annotations', 'JHUAPL', 'Mouse17', 'annotation', source=['EM'])
 ```
 
 Add initial metadata using `metadata_create()`.
@@ -38,9 +38,6 @@ rmt.metadata_create(experiment, exp_data)
 
 chan_data = {'channel_prep': '342', 'microscope': 'sem4'}
 rmt.metadata_create(channel, chan_data)
-
-layer_data = {'confidence': '57', 'date': '27-May-2016', 'tolerance': '4'}
-rmt.metadata_create(layer, layer_data)
 ```
 
 `metadata_list()` gets the keys associated with a resource.  The keys are

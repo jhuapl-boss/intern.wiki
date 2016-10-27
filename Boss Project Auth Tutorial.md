@@ -39,15 +39,15 @@ tutorial, let's assign groups and permissions to those resources.
 First, we create our `Remote` and resource instances.
 
 ```python
-from ndio.remote.boss.remote import Remote
-from ndio.ndresource.boss.resource import *
+from ndio.remote.boss import BossRemote
+from ndio.resource.boss.resource import *
 
-rmt = Remote()
+rmt = BossRemote()
 
 collection = CollectionResource('JHUAPL')
 experiment = ExperimentResource('Mouse 17', 'JHUAPL')
-channel = ChannelResource('EM', 'JHUAPL', 'Mouse 17')
-layer = LayerResource('Algorithm1', 'JHUAPL', 'Mouse 17')
+channel = ChannelResource('EM', 'JHUAPL', 'Mouse 17', 'image')
+layer = ChannelResource('Algorithm1', 'JHUAPL', 'Mouse 17', 'annotation', source=['EM'])
 ```
 
 Next, let's create the groups that we'll assign to the resources.  Group names

@@ -23,10 +23,10 @@ of most of the positional arguments when creating resource instances.
 actually create resources.
 
 ```python
-from ndio.remote.boss.remote import Remote
-from ndio.ndresource.boss.resource import *
+from ndio.remote.boss import BossRemote
+from ndio.resource.boss.resource import *
 
-rmt = Remote()
+rmt = BossRemote()
 
 collection = CollectionResource('JHUAPL', description='JHUAPL Data')
 rmt.project_create(collection)
@@ -64,9 +64,9 @@ channel = ChannelResource(
     'EM', 'JHUAPL', 'Mouse17', description='EM data channel', datatype='uint16')
 channel = rmt.project_create(channel)
 
-layer = LayerResource(
-    'Algorithm1', 'JHUAPL', 'Mouse17', description='1st experimental classifier',
-    datatype='uint16', channels=[channel.id])
+layer = ChannelResource(
+    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation', description='1st experimental classifier',
+    datatype='uint16', source=['EM'])
 rmt.project_create(layer)
 ```
 
