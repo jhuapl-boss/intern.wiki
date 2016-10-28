@@ -39,8 +39,8 @@ tutorial, let's assign groups and permissions to those resources.
 First, we create our `Remote` and resource instances.
 
 ```python
-from ndio.remote.boss import BossRemote
-from ndio.resource.boss.resource import *
+from intern.remote.boss import BossRemote
+from intern.resource.boss.resource import *
 
 rmt = BossRemote()
 

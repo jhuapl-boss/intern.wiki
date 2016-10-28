@@ -1,12 +1,12 @@
 # Downloading Cutout Data
 
 Assuming data was uploaded as described in the
-[Boss Uploading Cutout Data](https://github.com/jhuapl-boss/ndio/wiki/Boss Upload Cutout Tutorial)
+[Boss Uploading Cutout Data](https://github.com/jhuapl-boss/intern/wiki/Boss Upload Cutout Tutorial)
 tutorial, this tutorial shows how that data can be pulled down to a client.
 
 ```python
-from ndio.remote.boss import BossRemote
-from ndio.resource.boss.resource import *
+from intern.remote.boss import BossRemote
+from intern.resource.boss.resource import *
 import numpy
 
 rmt = Remote()

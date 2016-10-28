@@ -1,11 +1,11 @@
 # Tutorials
 
-These tutorials focus on using ndio with the Boss data store.
+These tutorials focus on using intern with the Boss data store.
 
-1. [Boss Setup](https://github.com/jhuapl-boss/ndio/wiki/Boss Setup Tutorial) (Do this first!)
-2. [Boss User Management](https://github.com/jhuapl-boss/ndio/wiki/Boss User Management Tutorial)
-3. [Boss Project Setup](https://github.com/jhuapl-boss/ndio/wiki/Boss Project Setup Tutorial)
-4. [Boss Project Auth](https://github.com/jhuapl-boss/ndio/wiki/Boss Project Auth Tutorial)
-5. [Boss Project Metadata](https://github.com/jhuapl-boss/ndio/wiki/Boss Project Metadata Tutorial)
-6. [Boss Uploading Cutout Data](https://github.com/jhuapl-boss/ndio/wiki/Boss Upload Cutout Tutorial)
-7. [Boss Downloading Cutout Data](https://github.com/jhuapl-boss/ndio/wiki/Boss Download Cutout Tutorial)
+1. [Boss Setup](https://github.com/jhuapl-boss/intern/wiki/Boss Setup Tutorial) (Do this first!)
+2. [Boss User Management](https://github.com/jhuapl-boss/intern/wiki/Boss User Management Tutorial)
+3. [Boss Project Setup](https://github.com/jhuapl-boss/intern/wiki/Boss Project Setup Tutorial)
+4. [Boss Project Auth](https://github.com/jhuapl-boss/intern/wiki/Boss Project Auth Tutorial)
+5. [Boss Project Metadata](https://github.com/jhuapl-boss/intern/wiki/Boss Project Metadata Tutorial)
+6. [Boss Uploading Cutout Data](https://github.com/jhuapl-boss/intern/wiki/Boss Upload Cutout Tutorial)
+7. [Boss Downloading Cutout Data](https://github.com/jhuapl-boss/intern/wiki/Boss Download Cutout Tutorial)

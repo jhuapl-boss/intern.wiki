@@ -1,18 +1,18 @@
 # Working with Project Metadata
 
-Metadata is stored as key-value pairs.  ndio uses Python dictionaries
+Metadata is stored as key-value pairs.  intern uses Python dictionaries
 to specify these key-value pairs.
 
 This tutorial assumes the data hierarchy demonstrated in the
-[Boss Project Auth](https://github.com/jhuapl-boss/ndio/wiki/Boss Project Auth Tutorial)
+[Boss Project Auth](https://github.com/jhuapl-boss/intern/wiki/Boss Project Auth Tutorial)
 tutorial, exists.
 
 First, begin with the standard import statements and an instance of the
 Boss' `Remote` class.
 
 ```python
-from ndio.remote.boss import BossRemote
-from ndio.resource.boss.resource import *
+from intern.remote.boss import BossRemote
+from intern.resource.boss.resource import *
 
 rmt = BossRemote()
 ```

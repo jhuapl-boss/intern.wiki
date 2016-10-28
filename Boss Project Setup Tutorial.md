@@ -1,10 +1,10 @@
 # Creating Your Data Hierarchy
 
-## The Boss Data Model and ndio Resources
+## The Boss Data Model and intern Resources
 
-ndio has resource classes that map directly to the objects in the [Boss data
+intern has resource classes that map directly to the objects in the [Boss data
 model](https://docs.theboss.io/docs/data-model).  The Boss specific resources
-are defined in the submodule `ndio.ndresource.boss.resource`.
+are defined in the submodule `intern.ndresource.boss.resource`.
 
 * `CollectionResource`
 * `ExperimentResource`
@@ -23,8 +23,8 @@ of most of the positional arguments when creating resource instances.
 actually create resources.
 
 ```python
-from ndio.remote.boss import BossRemote
-from ndio.resource.boss.resource import *
+from intern.remote.boss import BossRemote
+from intern.resource.boss.resource import *
 
 rmt = BossRemote()
 

@@ -11,12 +11,12 @@ Cutout checklist:
   number is the stop value)?
 
 This tutorial uses the collection and experiment shown in the
-[Boss Project Setup](https://github.com/jhuapl-boss/ndio/wiki/Boss Project Setup Tutorial)
+[Boss Project Setup](https://github.com/jhuapl-boss/intern/wiki/Boss Project Setup Tutorial)
 tutorial.
 
 ```python
-﻿from ndio.remote.boss import BossRemote
-from ndio.resource.boss.resource import *
+﻿from intern.remote.boss import BossRemote
+from intern.resource.boss.resource import *
 import numpy
 
 rmt = BossRemote()

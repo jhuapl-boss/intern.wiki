@@ -2,7 +2,7 @@
 
 ## Introduction
 
-ndio allows programmatic user management.  Only users with either the `admin`
+intern allows programmatic user management.  Only users with either the `admin`
 role or the `user-manager` role may access the user management functions of
 the Boss API.
 
@@ -22,8 +22,8 @@ First, let's create a new user.  We'll also retrieve the user's data after
 creation to demonstrate how and to show what the returned data looks like.
 
 ```python
-from ndio.remote.boss import BossRemote
-from ndio.resource.boss.resource import *
+from intern.remote.boss import BossRemote
+from intern.resource.boss.resource import *
 
 rmt = BossRemote()
 
@@ -63,8 +63,8 @@ print(rmt.user_get_roles(user))
 
 Access to resources is based on group membership.  Access control is covered
 in detail in the
-[Boss Project Auth](https://github.com/jhuapl-boss/ndio/wiki/Boss Project Auth Tutorial) tutorial.
-ndio provides a method to list the user's groups.  As mentioned at the
+[Boss Project Auth](https://github.com/jhuapl-boss/intern/wiki/Boss Project Auth Tutorial) tutorial.
+intern provides a method to list the user's groups.  As mentioned at the
 beginning of the tutorial, this method requires either the `admin` role or the
 `resource-manager` role.
 

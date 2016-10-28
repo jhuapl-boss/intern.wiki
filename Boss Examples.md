@@ -1,6 +1,6 @@
-# ndio Boss API Examples
+# intern Boss API Examples
 
-The Boss API examples are currently located here: [https://github.com/jhuapl-boss/ndio/tree/master/examples](https://github.com/jhuapl-boss/ndio/tree/master/examples)
+The Boss API examples are currently located here: [https://github.com/jhuapl-boss/intern/tree/master/examples](https://github.com/jhuapl-boss/intern/tree/master/examples)
 
 The examples show how to manipulate the Boss data model structure and add metadata.
 
