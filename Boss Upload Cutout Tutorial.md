@@ -29,11 +29,11 @@ CHAN_NAME = 'EM2'
 chan_setup = ChannelResource(CHAN_NAME, COLL_NAME, EXP_NAME, 'image', datatype='uint16')
 chan = rmt.create_project(chan_setup)
 
-# Ranges use the Python convention where the number after the : is the stop
+# Ranges use the Python convention where the second number is the stop
 # value.  Thus, x_rng specifies x values where: 0 <= x < 8.
-x_rng = '0:8'
-y_rng = '0:4'
-z_rng = '0:5'
+x_rng = [0, 8]
+y_rng = [0, 4]
+z_rng = [0, 5]
 
 # Note that the numpy matrix is in Z, Y, X order.
 data = numpy.random.randint(0, 3000, (5, 4, 8))
