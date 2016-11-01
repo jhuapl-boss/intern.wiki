@@ -26,7 +26,7 @@ These permissions are common to all resources in the data model:
 * `assign_group`
 * `remove_group`
 
-Channels and layers have additional permissions:
+Channels have additional permissions:
 * `read_volumetric_data`
 * `add_volumetric_data`
 * `delete_volumetric_data`
@@ -45,9 +45,10 @@ from intern.resource.boss.resource import *
 rmt = BossRemote()
 
 collection = CollectionResource('JHUAPL')
-experiment = ExperimentResource('Mouse 17', 'JHUAPL')
-channel = ChannelResource('EM', 'JHUAPL', 'Mouse 17', 'image')
-layer = ChannelResource('Algorithm1', 'JHUAPL', 'Mouse 17', 'annotation', source=['EM'])
+experiment = ExperimentResource('Mouse17', 'JHUAPL', coord_frame='JHUAPLFrame')
+channel = ChannelResource('EM', 'JHUAPL', 'Mouse17', 'image')
+ann_chan = ChannelResource(
+    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation', sources=['EM'])
 ```
 
 Next, let's create the groups that we'll assign to the resources.  Group names
@@ -65,10 +66,11 @@ analysts = 'jhuapl_analysts'
 computer_vision = 'jhuapl_computer_vision'
 admins = 'jhuapl_admins'
 
-rmt.group_create(interns)
-rmt.group_create(scientists)
-rmt.group_create(analysts)
-rmt.group_create(computer_vision)
+rmt.create_group(interns)
+rmt.create_group(scientists)
+rmt.create_group(analysts)
+rmt.create_group(computer_vision)
+rmt.create_group(admins)
 ```
 
 Now, we assign permissions we want each group to have for each resource in our
@@ -78,74 +80,74 @@ users get all permissions.  At the collection level, the `add` permission
 allows creation of experiments.
 
 ```python
-rmt.permissions_add(interns, collection, ['read', 'add'])
-rmt.permissions_add(scientists, collection, ['read', 'add'])
-rmt.permissions_add(analysts, collection, ['read', 'add'])
-rmt.permissions_add(computer_vision, collection, ['read'])
-rmt.permissions_add(
+rmt.add_permissions(interns, collection, ['read', 'add'])
+rmt.add_permissions(scientists, collection, ['read', 'add'])
+rmt.add_permissions(analysts, collection, ['read', 'add'])
+rmt.add_permissions(computer_vision, collection, ['read'])
+rmt.add_permissions(
     admins, collection,
     ['read', 'add', 'update', 'delete', 'assign_group','remove_group'])
 ```
 
-Next, we'll assign permissions to the Mouse 17 experiment.  For this
+Next, we'll assign permissions to the Mouse17 experiment.  For this
 experiment, everyone gets `read` and `add` permissions including users that are
 computer vision algorithms.  At the experiment level, `add` allows the creation
-of channels and layers.
+of channels.
 
 ```python
-rmt.permissions_add(interns, experiment, ['read', 'add'])
-rmt.permissions_add(scientists, experiment, ['read', 'add', 'update'])
-rmt.permissions_add(analysts, experiment, ['read', 'add', 'update'])
-rmt.permissions_add(computer_vision, experiment, ['read', 'add'])
-rmt.permissions_add(
+rmt.add_permissions(interns, experiment, ['read', 'add'])
+rmt.add_permissions(scientists, experiment, ['read', 'add', 'update'])
+rmt.add_permissions(analysts, experiment, ['read', 'add', 'update'])
+rmt.add_permissions(computer_vision, experiment, ['read', 'add'])
+rmt.add_permissions(
     admins, experiment,
     ['read', 'add', 'update', 'delete', 'assign_group','remove_group'])
 ```
 
-Let's do the permissions for the channel and layer.  As mentioned before, these
+Let's do the permissions for the channels.  As mentioned before, these
 resource types have additional permissions because actual data is associated
 with these resources.
 
-First, we'll do the channel.
+First, we'll do the image channel.
 
 ```python
-rmt.permissions_add(interns, channel, ['read', 'read_volumetric_data'])
-rmt.permissions_add(
+rmt.add_permissions(interns, channel, ['read', 'read_volumetric_data'])
+rmt.add_permissions(
     scientists, channel,
     ['read', 'update', 'read_volumetric_data', 'add_volumetric_data',
     'delete_volumetric_data'])
-rmt.permissions_add(
+rmt.add_permissions(
     analysts, channel,
     ['read', 'update', 'read_volumetric_data', 'add_volumetric_data',
     'delete_volumetric_data'])
-rmt.permissions_add(
+rmt.add_permissions(
     computer_vision, channel, ['read', 'read_volumetric_data'])
-rmt.permissions_add(
+rmt.add_permissions(
     admins, channel,
     ['read', 'add', 'update', 'delete', 'assign_group', 'remove_group',
     'read_volumetric_data', 'add_volumetric_data',
     'delete_volumetric_data'])
 ```
 
-Finally, we'll assign permissions for the layer.
+Finally, we'll assign permissions for the annotation channel.
 
 ```python
-rmt.permissions_add(
-    interns, layer,
+rmt.add_permissions(
+    interns, ann_chan,
     ['read', 'read_volumetric_data', 'add_volumetric_data'])
-rmt.permissions_add(
-    scientists, layer,
+rmt.add_permissions(
+    scientists, ann_chan,
     ['read', 'update', 'read_volumetric_data', 'add_volumetric_data',
     'delete_volumetric_data'])
-rmt.permissions_add(
-    analysts, layer,
+rmt.add_permissions(
+    analysts, ann_chan,
     ['read', 'update', 'read_volumetric_data', 'add_volumetric_data',
     'delete_volumetric_data'])
-rmt.permissions_add(
-    computer_vision, layer,
+rmt.add_permissions(
+    computer_vision, ann_chan,
     ['read', 'read_volumetric_data', 'add_volumetric_data'])
-rmt.permissions_add(
-    admins, layer,
+rmt.add_permissions(
+    admins, ann_chan,
     ['read', 'add', 'update', 'delete', 'assign_group', 'remove_group',
     'read_volumetric_data', 'add_volumetric_data',
     'delete_volumetric_data'])
@@ -154,7 +156,6 @@ rmt.permissions_add(
 Now that permissions for groups are assigned, users can be added to the groups.
 
 ```python
-# At the time of writing, it is assumed email addresses will be used as
-# user names.
-rmt.add_group_user(interns, 'john.doe@jhuapl.edu')
+# Assume there is a user named john.doe.
+rmt.add_user_to_group(interns, 'john.doe')
 ```
