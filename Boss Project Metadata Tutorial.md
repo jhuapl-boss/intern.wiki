@@ -22,22 +22,26 @@ bare minimum is the resource's name and the names of any parents.
 
 ```python
 collection = CollectionResource('JHUAPL')
-experiment = ExperimentResource('Mouse17', 'JHUAPL')
+experiment = ExperimentResource('Mouse17', 'JHUAPL', coord_frame='JHUAPLFrame')
 channel = ChannelResource('EM', 'JHUAPL', 'Mouse17', 'image')
-layer = ChannelResource('Annotations', 'JHUAPL', 'Mouse17', 'annotation', source=['EM'])
+layer = ChannelResource(
+    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation', sources=['EM'])
 ```
 
-Add initial metadata using `metadata_create()`.
+Add initial metadata using `create_metadata()`.
 
 ```python
 coll_data = {'poc': 'Jane Doe'}
-rmt.metadata_create(collection, coll_data)
+rmt.create_metadata(collection, coll_data)
 
 exp_data = {'weight': '20g', 'diet': 'C2', 'date': '23-May-2016'}
-rmt.metadata_create(experiment, exp_data)
+rmt.create_metadata(experiment, exp_data)
 
 chan_data = {'channel_prep': '342', 'microscope': 'sem4'}
-rmt.metadata_create(channel, chan_data)
+rmt.create_metadata(channel, chan_data)
+
+layer_data = {'confidence': '57', 'date': '27-May-2016', 'tolerance': '4'}
+rmt.create_metadata(layer, layer_data)
 ```
 
 `list_metadata()` gets the keys associated with a resource.  The keys are
@@ -66,7 +70,7 @@ print(all_layer_kvals)
 ```
 
 Change the values of existing keys using `update_metadata()`.  This method
-takes a Python dictionary just like `metadata_create()`.  Let's change the
+takes a Python dictionary just like `create_metadata()`.  Let's change the
 values stored for the channel.
 
 ```python
