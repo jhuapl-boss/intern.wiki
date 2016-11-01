@@ -6,15 +6,15 @@ intern allows programmatic user management.  Only users with either the `admin`
 role or the `user-manager` role may access the user management functions of
 the Boss API.
 
-* `user_add()`
-* `user_get()`
-* `user_delete()`
-* `user_add_role()`
-* `user_get_roles()`
-* `user_delete_role()`
+* `add_user()`
+* `get_user()`
+* `delete_user()`
+* `add_user_role()`
+* `get_user_roles()`
+* `delete_user_role()`
 
 To list the groups a user belongs to requires either the `admin` role or the `resource-manager` role.
-* `user_get_groups()`
+* `get_user_groups()`
 
 ## Example
 
@@ -28,9 +28,9 @@ from intern.resource.boss.resource import *
 rmt = BossRemote()
 
 user = 'jdoe'
-rmt.user_add(user, 'John', 'Doe', 'jd@me.com', 'secure_password')
+rmt.add_user(user, 'John', 'Doe', 'jd@me.com', 'secure_password')
 
-user_data = rmt.user_get(user)
+user_data = rmt.get_user(user)
 print(user_data)
 ```
 
@@ -42,9 +42,9 @@ a user manage the data model.  This includes creation and deletion as well as
 assigning permissions to various objects in the data model.
 
 ```python
-rmt.user_add_role(user, 'resource-manager')
+rmt.add_user_role(user, 'resource-manager')
 
-print(rmt.user_get_roles(user))
+print(rmt.get_user_roles(user))
 ```
 
 Notice that we also retrieved the roles assigned to John.  Besides the
@@ -56,9 +56,9 @@ Now let's pretend that we didn't want to make John a `resource-manager`, so
 let's remove that role.
 
 ```python
-rmt.user_delete_role(user, 'resource-manager')
+rmt.delete_user_role(user, 'resource-manager')
 
-print(rmt.user_get_roles(user))
+print(rmt.get_user_roles(user))
 ```
 
 Access to resources is based on group membership.  Access control is covered
@@ -69,7 +69,7 @@ beginning of the tutorial, this method requires either the `admin` role or the
 `resource-manager` role.
 
 ```python
-print(rmt.user_get_groups(user))
+print(rmt.get_user_groups(user))
 ```
 
 Note that John is already a member of the `boss-public` group.  All users are
@@ -78,5 +78,5 @@ added to this group by default.
 Finally, let's remove John from the Boss.  
 
 ```python
-rmt.user_delete(user)
+rmt.delete_user(user)
 ```

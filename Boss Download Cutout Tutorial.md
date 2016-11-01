@@ -24,12 +24,12 @@ y_rng = '0:4'
 z_rng = '0:5'
 
 # Download the cutout from the channel.
-data = rmt.cutout_get(chan, 0, x_rng, y_rng, z_rng)
+data = rmt.get_cutout(chan, 0, x_rng, y_rng, z_rng)
 
 # Alter the range to get a subsection of the original data.
 sub_x = '2:4'
 sub_y = '2:4'
 sub_z = '2:4'
 
-sub_data = rmt.cutout_get(chan, 0, sub_x, sub_y, sub_z)
+sub_data = rmt.get_cutout(chan, 0, sub_x, sub_y, sub_z)
 ```

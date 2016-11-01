@@ -27,7 +27,7 @@ CHAN_NAME = 'EM2'
 
 # Create a new channel that uses uint16 data.
 chan_setup = ChannelResource(CHAN_NAME, COLL_NAME, EXP_NAME, 'image', datatype='uint16')
-chan = rmt.project_create(chan_setup)
+chan = rmt.create_project(chan_setup)
 
 # Ranges use the Python convention where the number after the : is the stop
 # value.  Thus, x_rng specifies x values where: 0 <= x < 8.
@@ -42,5 +42,5 @@ data = data.astype(numpy.uint16)
 
 # Upload the cutout to the channel.  The zero parameter specifies native
 # resolution.
-rmt.cutout_create(chan, 0, x_rng, y_rng, z_rng, data)
+rmt.create_cutout(chan, 0, x_rng, y_rng, z_rng, data)
 ```

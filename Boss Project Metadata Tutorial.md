@@ -40,44 +40,44 @@ chan_data = {'channel_prep': '342', 'microscope': 'sem4'}
 rmt.metadata_create(channel, chan_data)
 ```
 
-`metadata_list()` gets the keys associated with a resource.  The keys are
+`list_metadata()` gets the keys associated with a resource.  The keys are
 returned as a list.
 
 ```python
-layer_keys = rmt.metadata_list(layer)
+layer_keys = rmt.list_metadata(layer)
 print(layer_keys)
 ```
 
-Use `metadata_get()` to retrieve existing key-value pairs.  This method
+Use `get_metadata()` to retrieve existing key-value pairs.  This method
 takes a list of keys, so multiple key-value pairs may be retrieved with
 a single call.
 
 ```python
-layer_kvals = rmt.metadata_get(layer, ['confidence', 'tolerance'])
+layer_kvals = rmt.get_metadata(layer, ['confidence', 'tolerance'])
 print(layer_kvals)
 ```
 
 To get all key-value pairs associated with a resource, the output of
-`metadata_list()` can be passed to `metadata_get()`.
+`list_metadata()` can be passed to `get_metadata()`.
 
 ```python
-all_layer_kvals = rmt.metadata_get(layer, rmt.metadata_list(layer))
+all_layer_kvals = rmt.get_metadata(layer, rmt.list_metadata(layer))
 print(all_layer_kvals)
 ```
 
-Change the values of existing keys using `metadata_update()`.  This method
+Change the values of existing keys using `update_metadata()`.  This method
 takes a Python dictionary just like `metadata_create()`.  Let's change the
 values stored for the channel.
 
 ```python
 chan_new_data = {'channel_prep': '345', 'microscope': 'sem3'}
-rmt.metadata_update(channel, chan_new_data)
+rmt.update_metadata(channel, chan_new_data)
 ```
 
 Finally, let's remove the POC information associated with the collection using
-`metadata_delete()`.  Like `metadata_get()`, this method takes a list of
+`delete_metadata()`.  Like `get_metadata()`, this method takes a list of
 keys.  In this case, we'll provide a list with just one element.
 
 ```python
-rmt.metadata_delete(collection, ['poc'])
+rmt.delete_metadata(collection, ['poc'])
 ```

@@ -29,11 +29,11 @@ from intern.resource.boss.resource import *
 rmt = BossRemote()
 
 collection = CollectionResource('JHUAPL', description='JHUAPL Data')
-rmt.project_create(collection)
+rmt.create_project(collection)
 ```
 
 Note that the coordinate frame resource returned by
-`rmt.project_create()` is saved.  The ID of the coordinate frame is needed
+`rmt.create_project()` is saved.  The ID of the coordinate frame is needed
 when creating an experiment.  The ID isn't known until after the coordinate
 frame is created.
 
@@ -47,13 +47,13 @@ coord_frame = CoordinateFrameResource(
     z_start=0, z_stop=50,
     x_voxel_size=1, y_voxel_size=1, z_voxel_size=1,
     voxel_unit='nanometers')
-coord_frame = rmt.project_create(coord_frame)
+coord_frame = rmt.create_project(coord_frame)
 
 experiment = ExperimentResource(
     'Mouse17', 'JHUAPL',
     description='First viable mouse', coord_frame=coord_frame.id,
     num_hierarchy_levels=1, hierarchy_method='near_iso')
-rmt.project_create(experiment)
+rmt.create_project(experiment)
 ```
 
 Similar to the coordinate frame, the ID of the channel is required when
@@ -62,12 +62,12 @@ creating a layer because a layer is linked to at least one channel.
 ```python
 channel = ChannelResource(
     'EM', 'JHUAPL', 'Mouse17', description='EM data channel', datatype='uint16')
-channel = rmt.project_create(channel)
+channel = rmt.create_project(channel)
 
 layer = ChannelResource(
     'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation', description='1st experimental classifier',
     datatype='uint16', source=['EM'])
-rmt.project_create(layer)
+rmt.create_project(layer)
 ```
 
 At this point, your data hierarchy should be created.

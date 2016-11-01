@@ -156,5 +156,5 @@ Now that permissions for groups are assigned, users can be added to the groups.
 ```python
 # At the time of writing, it is assumed email addresses will be used as
 # user names.
-rmt.group_add_user(interns, 'john.doe@jhuapl.edu')
+rmt.add_group_user(interns, 'john.doe@jhuapl.edu')
 ```
