@@ -51,7 +51,7 @@ coord_frame = rmt.create_project(coord_frame)
 
 experiment = ExperimentResource(
     'Mouse17', 'JHUAPL',
-    description='First viable mouse', coord_frame=coord_frame.id,
+    description='First viable mouse', coord_frame=coord_frame.name,
     num_hierarchy_levels=1, hierarchy_method='near_iso')
 rmt.create_project(experiment)
 ```
@@ -61,13 +61,15 @@ creating a layer because a layer is linked to at least one channel.
 
 ```python
 channel = ChannelResource(
-    'EM', 'JHUAPL', 'Mouse17', description='EM data channel', datatype='uint16')
+    'EM', 'JHUAPL', 'Mouse17', type='image', description='EM data channel',
+    datatype='uint16')
 channel = rmt.create_project(channel)
 
-layer = ChannelResource(
-    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation', description='1st experimental classifier',
-    datatype='uint16', source=['EM'])
-rmt.create_project(layer)
+ann_chan = ChannelResource(
+    'Algorithm1', 'JHUAPL', 'Mouse17', type='annotation',
+    description='1st experimental classifier',
+    datatype='uint16', sources=[channel.name])
+rmt.create_project(ann_chan)
 ```
 
 At this point, your data hierarchy should be created.
