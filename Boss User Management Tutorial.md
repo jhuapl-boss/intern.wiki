@@ -13,7 +13,8 @@ the Boss API.
 * `get_user_roles()`
 * `delete_user_role()`
 
-To list the groups a user belongs to requires either the `admin` role or the `resource-manager` role.
+To list the groups a user belongs to requires either the `admin` role or the
+`resource-manager` role.
 * `get_user_groups()`
 
 ## Example
@@ -28,7 +29,7 @@ from intern.resource.boss.resource import *
 rmt = BossRemote()
 
 user = 'jdoe'
-rmt.add_user(user, 'John', 'Doe', 'jd@me.com', 'secure_password')
+rmt.add_user(user, 'John', 'Doe', 'jd@home.com', 'secure_password')
 
 user_data = rmt.get_user(user)
 print(user_data)
@@ -36,8 +37,14 @@ print(user_data)
 
 Notice that the Boss does not return the user's password, as you would expect.
 
+**Important:** in your browser, open https://api.theboss.io/v0.7/collection/
+and login as `jdoe` using the password set in `rmt.add_user()` above.  The
+user must login, at least once, before roles or group operations may be
+performed.
+
 Next, let's demonstrate how to add a role to a user.  See the [Boss
-documentation](https://docs.theboss.io/v0.5/docs/user-role) for more about user roles.  We'll make John a `resource-manager`.  The `resource-manager` role lets
+documentation](https://docs.theboss.io/v0.7/docs/user-role) for more about user
+roles.  We'll make John a `resource-manager`.  The `resource-manager` role lets
 a user manage the data model.  This includes creation and deletion as well as
 assigning permissions to various objects in the data model.
 
@@ -72,8 +79,9 @@ beginning of the tutorial, this method requires either the `admin` role or the
 print(rmt.get_user_groups(user))
 ```
 
-Note that John is already a member of the `boss-public` group.  All users are
-added to this group by default.
+Note that John is already a member of the `bosspublic` group.  All users are
+added to this group by default.  In addition, John also has his own group,
+`jdoe-primary`.  This personal group is named `<username>-primary`.
 
 Finally, let's remove John from the Boss.  
 
