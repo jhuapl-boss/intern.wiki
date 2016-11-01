@@ -4,7 +4,7 @@
 
 intern has resource classes that map directly to the objects in the [Boss data
 model](https://docs.theboss.io/docs/data-model).  The Boss specific resources
-are defined in the submodule `intern.ndresource.boss.resource`.
+are defined in the submodule `intern.resource.boss.resource`.
 
 * `CollectionResource`
 * `ExperimentResource`
