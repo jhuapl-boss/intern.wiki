@@ -10,7 +10,6 @@ are defined in the submodule `intern.resource.boss.resource`.
 * `ExperimentResource`
 * `CoordinateFrameResource`
 * `ChannelResource`
-* `LayerResource`
 
 
 ## Creation Example
