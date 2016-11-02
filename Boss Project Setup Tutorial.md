@@ -31,12 +31,9 @@ collection = CollectionResource('JHUAPL', description='JHUAPL Data')
 rmt.create_project(collection)
 ```
 
-Note that the coordinate frame resource returned by
-`rmt.create_project()` is saved.  The ID of the coordinate frame is needed
-when creating an experiment.  The ID isn't known until after the coordinate
-frame is created.
-
-Also, keep in mind that coordinate frames do not allow negative numbers.
+Let's create the coordinate frame and experiment, now.  Keep in mind that
+coordinate frames do not allow negative numbers.  Also notice that the
+experiment is linked to the coordinate frame by name.
 
 ```python
 coord_frame = CoordinateFrameResource(
@@ -55,8 +52,10 @@ experiment = ExperimentResource(
 rmt.create_project(experiment)
 ```
 
-Similar to the coordinate frame, the ID of the channel is required when
-creating a layer because a layer is linked to at least one channel.
+Now let's create two channels.  The EM channel will contain raw image data, and
+the channel named Algorithm1 will contain annotations of the data in the EM
+channel.  Note that when creating an annotation channel, at least one source
+channel must be provided (the `sources` argument).
 
 ```python
 channel = ChannelResource(
