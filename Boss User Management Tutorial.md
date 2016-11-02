@@ -54,10 +54,8 @@ rmt.add_user_role(user, 'resource-manager')
 print(rmt.get_user_roles(user))
 ```
 
-Notice that we also retrieved the roles assigned to John.  Besides the
-`resource-manager` role we assigned, John also has role called `default`.  All
-users have this role assigned to them.  This role is called 'User' in the Boss
-documentation.
+Notice that we also retrieved the roles assigned to John using
+`rmt.get_user_roles()`.  
 
 Now let's pretend that we didn't want to make John a `resource-manager`, so
 let's remove that role.
