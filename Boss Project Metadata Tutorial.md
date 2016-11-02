@@ -8,7 +8,7 @@ This tutorial assumes the data hierarchy demonstrated in the
 tutorial, exists.
 
 First, begin with the standard import statements and an instance of the
-Boss' `Remote` class.
+`BossRemote` class.
 
 ```python
 from intern.remote.boss import BossRemote
@@ -18,14 +18,15 @@ rmt = BossRemote()
 ```
 Since we already created these resources, we can instantiate the
 corresponding resource classes with the bare minimum arguments.  The
-bare minimum is the resource's name and the names of any parents.
+bare minimum is the resource's name and the names of any parents.  In the case
+of channels, the `type` of the channel must also be provided.
 
 ```python
 collection = CollectionResource('JHUAPL')
 experiment = ExperimentResource('Mouse17', 'JHUAPL', coord_frame='JHUAPLFrame')
 channel = ChannelResource('EM', 'JHUAPL', 'Mouse17', 'image')
 layer = ChannelResource(
-    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation', sources=['EM'])
+    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation')
 ```
 
 Add initial metadata using `create_metadata()`.
