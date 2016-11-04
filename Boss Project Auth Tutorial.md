@@ -153,6 +153,24 @@ rmt.add_permissions(
     'delete_volumetric_data'])
 ```
 
+If you make a mistake, you can update or completely delete permissions that a
+group has to a resource.
+
+```python
+# No longer allow interns to add new data to the annotation channel.
+rmt.update_permissions(
+    interns, ann_chan, ['read', 'read_volumetric_data'])
+
+# Remove all permissions for interns from the annotation channel.
+rmt.delete_permissions(interns, ann_chan)
+```
+
+Find out which resources have been associated with a particular group like so.
+
+```python
+rmt.get_group(computer_vision)
+```
+
 Now that permissions for groups are assigned, users can be added as members to
 the groups.
 
@@ -182,4 +200,45 @@ maintainers are.
 ```python
 rmt.list_group_members(interns)
 rmt.list_group_maintainers(interns)
+```
+
+## Operations for the Current User
+
+These operations return information about the user using intern to access the
+Boss API.
+
+Find out what groups you belong to using the group list command.
+
+```python
+rmt.list_groups()
+```
+
+You can filter on groups that you are a member or maintainer of.
+
+```python
+# Get only the groups you are a member of.
+rmt.list_groups('member')
+
+# Get only the groups that you have maintainer access for.
+rmt.list_groups('maintainer')
+```
+
+If you ever need to find out which permissions you have, you can list them.
+
+```python
+rmt.list_permissions()
+```
+
+To manage the amount of output, permissions may be filtered by group name and/or
+a resource.
+
+```python
+# Filter by group name.
+rmt.list_permissions(scientists)
+
+# Filter by EM channel.
+rmt.list_permissions(resource=channel)
+
+# Filter by both group name and resource.
+rmt.list_permissions(analysts, ann_chan)
 ```
