@@ -48,7 +48,7 @@ collection = CollectionResource('JHUAPL')
 experiment = ExperimentResource('Mouse17', 'JHUAPL', coord_frame='JHUAPLFrame')
 channel = ChannelResource('EM', 'JHUAPL', 'Mouse17', 'image')
 ann_chan = ChannelResource(
-    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation', sources=['EM'])
+    'Algorithm1', 'JHUAPL', 'Mouse17', 'annotation')
 ```
 
 Next, let's create the groups that we'll assign to the resources.  Group names
@@ -153,9 +153,33 @@ rmt.add_permissions(
     'delete_volumetric_data'])
 ```
 
-Now that permissions for groups are assigned, users can be added to the groups.
+Now that permissions for groups are assigned, users can be added as members to
+the groups.
 
 ```python
 # Assume there is a user named john.doe.
-rmt.add_user_to_group(interns, 'john.doe')
+rmt.add_group_member(interns, 'john.doe')
+```
+
+By default, the creator of a group is the maintainer.  Other users may be added
+to assist with group management.
+
+```python
+# Assume there is a user named jane.doe.
+rmt.add_group_maintainer(interns, 'jane.doe')
+```
+
+There are delete methods to remove both users and maintainers from a group.
+
+```python
+rmt.delete_group_member(interns, 'john.doe')
+rmt.delete_group_maintainer(interns, 'jane.doe')
+```
+
+Use the list methods to determine who belongs to a group and who the
+maintainers are.
+
+```python
+rmt.list_group_members(interns)
+rmt.list_group_maintainers(interns)
 ```
