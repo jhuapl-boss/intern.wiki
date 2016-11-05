@@ -20,21 +20,32 @@ Create a Boss account by going to this address: https://api.theboss.io/token
 You will be redirected to the Keycloak login page.  Click on the Register link.  After creating an account, you should be redirected to the token page.  The token displayed in the text box will allow intern to perform operations using your user account.  Place this token in the intern config file (described below).
 
 
-## Config File
+## Configuring intern
 
-By default, the `Remote` class will look in `~/.intern/intern.cfg` for configuration.  The format of the config file is INI style as provided by Python's `configparser` module.  Alternatively, a config file may be passed to the `Remote` class during construction.
+You must provide intern details on what server you which to connect to and your API key. There are several ways to do this, which are outlined below.  The `Remote` class tries each of these methods in order and will use the first configuration found.
+
+### Configuration Dictionary
+The first method allows you to directly set up the remote instance from code by passing in a dictionary.  In this mode, all services supported by the `Remote` class will be configured the same.
+
+```
+config = {"protocol": "https",
+          "host": "api.theBoss.io",
+          "token": "mysecrettoken"}
+
+rmt = BossRemote(config)
+```
+
+### User Provided Configuration File
+The path to a config file can be passed to the `Remote` class during construction. The format of the config file is INI style as provided by Python's `configparser` module.
 
 ```python
 import intern.remote.boss import BossRemote
 
-# Create a remote configured by ~/.intern/intern.cfg.
-rem = BossRemote()
-
 # Create a remote configured with a custom config file.
-rem2 = BossRemote('custom.cfg')
+rem2 = BossRemote('~/custom.cfg')
 ```
 
-The config file has a separate section for each intern service. Currently, those sections are:
+The config file has a separate section for each intern service to provide power users the ability to point at different servers if needed. Currently, those sections are:
 
 * Project Service
 * Metadata Service
@@ -73,4 +84,44 @@ token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
 protocol = https
 host = api.theboss.io
 token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
+```
+
+Alternatively, you can simply specify a single section that will be used for all services
+
+
+```
+#
+# Example config file for talking to the Boss API using a single section.
+#
+[Default]
+protocol = https
+host = api.theboss.io
+token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
+```
+
+
+### Default Configuration File
+You can optionally place your configuration file at `~/.intern/intern.cfg` and the `Remote` class will automatically load it.
+
+```python
+import intern.remote.boss import BossRemote
+
+# Assume a valid configuration file exists at ~/.intern/intern.cfg.
+rmt = BossRemote()
+```
+
+### Environment Variables
+Lastly, you can configure intern using environment variables as shown below:
+
+```bash
+export INTERN_PROTOCOL=https
+export INTERN_HOST=api.theboss.io
+export INTERN_TOKEN=b1f674ec9cca51a8c21375da153d52322bfc6e3f
+```
+
+```python
+import intern.remote.boss import BossRemote
+
+# Assume a no configuration file exists at ~/.intern/intern.cfg.
+rmt = BossRemote()
 ```
