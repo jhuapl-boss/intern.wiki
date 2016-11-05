@@ -2,9 +2,15 @@
 
 ## Installation
 
-Clone the repository from https://github.com/jhuapl-boss/intern and run
-`pip install -r requirements.txt` from the repository's location on your
-system.
+intern is available on pypi and installable via pip:
+
+`pip install intern`
+
+Alternatively, you can install via git. Clone the repository from https://github.com/jhuapl-boss/intern and run
+
+`pip install -r requirements.txt` 
+
+from the repository's location on your system.
 
 Add `<repository location>` to your `PYTHONPATH`.
 
