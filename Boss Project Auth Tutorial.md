@@ -171,6 +171,13 @@ Find out which resources have been associated with a particular group like so.
 rmt.get_group(computer_vision)
 ```
 
+An entire group may be deleted.  Let's say we no longer want to allow
+computer vision algorithms access to any of the resources.
+
+```python
+rmt.delete_group(computer_vision)
+```
+
 Now that permissions for groups are assigned, users can be added as members to
 the groups.
 
