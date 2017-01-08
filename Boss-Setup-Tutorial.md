@@ -126,7 +126,7 @@ export INTERN_TOKEN=b1f674ec9cca51a8c21375da153d52322bfc6e3f
 ```
 
 ```python
-import intern.remote.boss import BossRemote
+from intern.remote.boss import BossRemote
 
 # Assume a no configuration file exists at ~/.intern/intern.cfg.
 rmt = BossRemote()
