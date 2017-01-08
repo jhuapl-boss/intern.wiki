@@ -110,7 +110,7 @@ token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
 You can optionally place your configuration file at `~/.intern/intern.cfg` and the `Remote` class will automatically load it.
 
 ```python
-import intern.remote.boss import BossRemote
+from intern.remote.boss import BossRemote
 
 # Assume a valid configuration file exists at ~/.intern/intern.cfg.
 rmt = BossRemote()
