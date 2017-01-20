@@ -69,17 +69,6 @@ print(rmt.get_user_roles(user))
 Access to resources is based on group membership.  Access control is covered
 in detail in the
 [Boss Project Auth](https://github.com/jhuapl-boss/intern/wiki/Boss Project Auth Tutorial) tutorial.
-intern provides a method to list the user's groups.  As mentioned at the
-beginning of the tutorial, this method requires either the `admin` role or the
-`resource-manager` role.
-
-```python
-print(rmt.get_user_groups(user))
-```
-
-Note that John is already a member of the `bosspublic` group.  All users are
-added to this group by default.  In addition, John also has his own group,
-`jdoe-primary`.  This personal group is named `<username>-primary`.
 
 Finally, let's remove John from the Boss.  
 
