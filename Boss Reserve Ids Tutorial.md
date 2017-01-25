@@ -10,6 +10,13 @@ The example below assumes the resources created in the
 [Boss Project Setup](https://github.com/jhuapl-boss/intern/wiki/Boss Project Setup Tutorial)
 tutorial exist.
 
+## Warning
+
+The Boss does not check if non-reserved ids are used.  Thus, if you use the
+reserve id feature, then you should use it for consistently for all ids that 
+are written to an annotation channel.  If you only use it some of the time,
+you will most likely cause problems for yourself.
+
 ## Example
 
 ```python
