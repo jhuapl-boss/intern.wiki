@@ -24,13 +24,27 @@ x_rng = [0, 8]
 y_rng = [0, 4]
 z_rng = [0, 5]
 
+# Use native resolution.
+res = 0
+
 # Download the cutout from the channel.
-data = rmt.get_cutout(chan, 0, x_rng, y_rng, z_rng)
+data = rmt.get_cutout(chan, res, x_rng, y_rng, z_rng)
 
 # Alter the range to get a subsection of the original data.
 sub_x = [2, 4]
 sub_y = [2, 4]
 sub_z = [2, 4]
 
-sub_data = rmt.get_cutout(chan, 0, sub_x, sub_y, sub_z)
+sub_data = rmt.get_cutout(chan, res, sub_x, sub_y, sub_z)
+```
+
+Cutout data from annotation channels may also be filtered by id so that the
+cutout region either contains the requested ids or zeros.
+
+```python
+ann_chan = ChannelResource(
+    'Algorithm1', COLL_NAME, EXP_NAME, type='annotation', datatype='uint64')
+
+filtered_data = rmt.get_cutout(
+    ann_chan, res, x_rng, y_rng, z_rng, id_list=[3, 5, 9])
 ```
