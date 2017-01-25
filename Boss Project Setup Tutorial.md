@@ -55,7 +55,8 @@ rmt.create_project(experiment)
 Now let's create two channels.  The EM channel will contain raw image data, and
 the channel named Algorithm1 will contain annotations of the data in the EM
 channel.  Note that when creating an annotation channel, at least one source
-channel must be provided (the `sources` argument).
+channel must be provided (the `sources` argument).  Also, annotation channels
+must be `uint64`.
 
 ```python
 channel = ChannelResource(
@@ -66,7 +67,7 @@ channel = rmt.create_project(channel)
 ann_chan = ChannelResource(
     'Algorithm1', 'JHUAPL', 'Mouse17', type='annotation',
     description='1st experimental classifier',
-    datatype='uint16', sources=[channel.name])
+    datatype='uint64', sources=[channel.name])
 rmt.create_project(ann_chan)
 ```
 
