@@ -10,3 +10,5 @@ These tutorials focus on using intern with the Boss data store.
 6. [Boss Uploading Cutout Data](https://github.com/jhuapl-boss/intern/wiki/Boss Upload Cutout Tutorial)
 7. [Boss Downloading Cutout Data](https://github.com/jhuapl-boss/intern/wiki/Boss Download Cutout Tutorial)
 8. [Boss Reserving Object Ids](https://github.com/jhuapl-boss/intern/wiki/Boss Reserve Ids Tutorial)
+9. [Boss Bounding Boxes](https://github/jhuapl-boss/intern/wiki/Boss Bounding Box Tutorial)
+10. [Boss Get Ids in Region](https://github/jhuapl-boss/intern/wiki/Boss Ids in Region Tutorial)
