@@ -45,7 +45,7 @@ rmt = BossRemote(config)
 The path to a config file can be passed to the `Remote` class during construction. The format of the config file is INI style as provided by Python's `configparser` module.
 
 ```python
-import intern.remote.boss import BossRemote
+from intern.remote.boss import BossRemote
 
 # Create a remote configured with a custom config file.
 rem2 = BossRemote('~/custom.cfg')
