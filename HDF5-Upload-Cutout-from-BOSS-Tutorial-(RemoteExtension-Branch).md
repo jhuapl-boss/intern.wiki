@@ -1,3 +1,5 @@
+Assuming that you have followed the instructions in the [LocalRemote(HDF5) Upload Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/HDF5-Upload-Cutout-from-BOSS-Tutorial-(RemoteExtension-Branch)), this tutorial shows you how to upload a cutout to a newly created HDF5 local file
+
 ```python
 import intern
 from intern.remote.localFile import LocalRemote
@@ -28,10 +30,4 @@ local = LocalRemote({
 chan_setup = local.get_channel('em','pinky40')
 proj = local.create_project(chan_setup)
 volume = local.create_cutout(proj,'v1',volumeB)
-
-#To download the data you can use the get_cutout function just as in the boss remote
-volumeL = local.get_cutout(
-    local.get_channel('em', 'pinky40', 'v1'), 1,
-    [0, 200], [0, 90], [0, 20]
-)
 ```
