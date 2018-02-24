@@ -2,7 +2,7 @@ This tutorial shows how to obtain data offline from a local HDF5 and add metadat
 
 ```python
 import intern
-from intern.remote.localFile import LocalRemote
+from intern.remote.local import LocalRemote
 from intern.remote.boss import BossRemote
 from intern.resource.boss.resource import *
 import matplotlib.pyplot as plt
@@ -30,5 +30,5 @@ local.update_metadata(Collection1, chan_new_data)
 local.delete_metadata(Channel1, ['poc'])
 
 CollectionMeta= local.list_metadata(Collection1)
-print CollectionMeta
+print(CollectionMeta)
 ```
