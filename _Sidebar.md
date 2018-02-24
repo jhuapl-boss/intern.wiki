@@ -18,5 +18,5 @@
        * [DVID Upload Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/DVID-Upload-Cutout-Tutorial-(RemoteExtension-Branch))
        * [DVID Download Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/DVID-Download-Cutout-Tutorial-(RemoteExtension-Branch))
    * [HDF5](https://github.com/jhuapl-boss/intern/wiki/LocalRemote-Overview)
-       * [HDF5 Upload Cutout from BOSS Tutorial](https://github.com/jhuapl-boss/intern/wiki/HDF5-Upload-Cutout-from-BOSS-Tutorial-(RemoteExtension-Branch))
+       * [HDF5 Upload Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/HDF5-Upload-Cutout-Tutorial-(RemoteExtension-Branch))
        * [HDF5 Project Metadata Tutorial](https://github.com/jhuapl-boss/intern/wiki/HDF5-Project-Metadata-Tutorial-(RemoteExtension-Branch))
