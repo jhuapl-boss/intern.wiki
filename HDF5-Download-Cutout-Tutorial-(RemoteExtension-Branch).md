@@ -1,6 +1,9 @@
 Assuming that you have followed the instructions in the [HDF5 Upload Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/HDF5-Upload-Cutout-Tutorial-(RemoteExtension-Branch)), this tutorial shows you how to download a cutout from a previously created HDF5 repository channel.
 
 ```python
+import intern
+from intern.remote.local import LocalRemote
+
 local = LocalRemote({
     "host": "/Users/rodrilm2/InternRel/",
     "datastore":"LocalBossDummy2"
