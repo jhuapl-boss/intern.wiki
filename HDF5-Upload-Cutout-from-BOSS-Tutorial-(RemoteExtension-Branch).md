@@ -1,4 +1,4 @@
-Assuming that you have followed the instructions in the [LocalRemote(HDF5) Upload Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/HDF5-Upload-Cutout-from-BOSS-Tutorial-(RemoteExtension-Branch)), this tutorial shows you how to upload a cutout to a newly created HDF5 local file
+Assuming that you have followed the instructions in the [Boss Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/Boss-Upload-Cutout-Tutorial), this tutorial shows you how to upload a cutout to a newly created HDF5 local file
 
 ```python
 import intern
