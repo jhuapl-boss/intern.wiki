@@ -7,9 +7,8 @@ Cutout checklist:
 * Is the cutout within the dimensions of the experiment's coordinate frame?
 * Does the data's type match the data type of the channel or layer?
 * Is the `numpy` array arranged properly (Z-Y-X or time-Z-Y-X)?
-* Are the coordinate offset given as numbers and not arrays? It is important to note that DVIDRemote will automatically create the space it needs to store the data regardless of its size. 
 
-This tutorial explains how to create a collection, experiment, channel hierarchy and then use it to store a cutout of data. 
+This example is extracted from our DVID [examples folder](https://github.com/jhuapl-boss/intern/tree/master/examples/dvid)
 
 ```python
 from intern.remote.dvid import DVIDRemote
