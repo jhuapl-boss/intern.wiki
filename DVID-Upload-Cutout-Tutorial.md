@@ -12,25 +12,28 @@ Cutout checklist:
 This tutorial explains how to create a collection, experiment, channel hierarchy and then use it to store a cutout of data. 
 
 ```python
-import intern
 from intern.remote.dvid import DVIDRemote
+from intern.resource.dvid import DataInstanceResource
+import numpy as np
 
-#Initializing Remote:
-dvid = DVIDRemote({
-	"protocol": "http",
-	"host": "localhost:8000",
-	})
+dvid = DVIDRemote({"protocol": "http", "host": "localhost:8001",})
 
-#Creating Project, and chanel to store boxed data in
-proj = dvid.create_project('Xbrain_Proj1','Data upload test')
-print("This is your UUID:" + proj)
-chan_setup = dvid.ChannelResource(CHAN_NAME/COLL_NAME/EXP_NAME, 'image', datatype='uint16')
+# Prepare the data
+data_cube = np.load("/My/dummy/dir/validation_grayscale.npy").astype(np.uint8)
+data_cube = data_cube[0:512, 0:512, 0:512]
+data_cube = data_cube.copy(order="C")
 
-X = 0
-Y = 0
-Z = 290
+# Create the project
+instance_setup_up = DataInstanceResource(
+    alias="local_dvid_test",
+    type="uint8blk",
+    name="validation",
+    UUID=None,
+    datatype="uint8",
+)
+chan_actual_up = dvid.create_project(instance_setup_up)
 
-#Uploading data in specified channels and with given offest (X,Y,Z)
-dataU = dvid.create_cutout(chan_setup,"xbrain_port9",X,Y,Z,"/*.tif")
+# Create the cutout
+dvid.create_cutout(instance_setup_up, 0, [0, 512], [0, 512], [0, 512], data_cube)
 
 ```
