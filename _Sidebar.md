@@ -1,5 +1,6 @@
 **Table of Contents:**
    * [Overview](https://github.com/jhuapl-boss/intern/wiki)
+   * [Get started](https://github.com/jhuapl-boss/intern/wiki/Using-the-intern.array-API)
    * Boss
        * [Boss Bounding Box Tutorial](https://github.com/jhuapl-boss/intern/wiki/Boss-Bounding-Box-Tutorial)
        * [Boss Download Cutout Tutorial](https://github.com/jhuapl-boss/intern/wiki/Boss-Download-Cutout-Tutorial)
