@@ -13,11 +13,13 @@ The text that looks like `bossdb://X/Y/Z` is called a "URI" and you can think of
 
 If you want to know how big a dataset is before you start downloading, you can just use the numpy-style `shape` attribute:
 
-```
+```python
 em.shape
 ```
 
 Even though this dataset spans many teravoxels, `intern` will only download the parts that you request using the numpy-style indexing (like above).
+
+For a more in-depth tutorial, visit [bossdb.org/get-started](https://bossdb.org/get-started), or check out video-tutorials on [the BossDB YouTube channel](https://www.youtube.com/channel/UCOKBtUhLgr-AtfGUxA-K6lg).
 
 ## Complete argument list reference
 
