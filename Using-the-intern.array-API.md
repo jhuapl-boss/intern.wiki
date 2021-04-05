@@ -1,4 +1,23 @@
-The `intern` package has an `array` function that simplifies a lot of common data IO operations for you. 
+The `intern` package has an `array` API that makes it easy to upload and download data from BossDB.
+
+To start, [install intern](Installation). Then, from a Python session, you can access public data:
+
+```python
+from intern import array
+
+em = array("bossdb://morgan2020/lgn/em")
+data = em[5025:5026, 100016:100528, 99977:100489]
+```
+
+The text that looks like `bossdb://X/Y/Z` is called a "URI" and you can think of it like a folder that contains projects. In this example, we downloaded data from [the `morgan2020` project](https://bossdb.org/project/morgan2020). You can see a full list of public datasets [here](https://bossdb.org/projects).
+
+If you want to know how big a dataset is before you start downloading, you can just use the numpy-style `shape` attribute:
+
+```
+em.shape
+```
+
+Even though this dataset spans many teravoxels, `intern` will only download the parts that you request using the numpy-style indexing (like above).
 
 ## Complete argument list reference
 
