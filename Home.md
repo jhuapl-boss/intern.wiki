@@ -2,6 +2,8 @@
 
 The Integrated Toolkit for Extensible and Reproducible Neuroscience (`intern`) is a Python 2/3 module that enables big-data neuroscience. Currently, it provides an interface to the Boss API, DVID API and CloudVolume API.
 
+**[`intern` Installation Guide](Installation)**
+
 **Get started quickly with the [`intern.array`](https://github.com/jhuapl-boss/intern/wiki/Using-the-intern.array-API) function, or read on for more details.**
 
 ---
