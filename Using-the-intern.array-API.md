@@ -21,6 +21,10 @@ Even though this dataset spans many teravoxels, `intern` will only download the 
 
 For a more in-depth tutorial, visit [bossdb.org/get-started](https://bossdb.org/get-started), or check out video-tutorials on [the BossDB YouTube channel](https://www.youtube.com/channel/UCOKBtUhLgr-AtfGUxA-K6lg).
 
+You can also run an interactive Binder example here:
+
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gist/j6k4m8/3c852a2140a164109e72e418ea9065a8/HEAD)
+
 ## Complete argument list reference
 
 | Argument | Type | Description |
