@@ -21,7 +21,7 @@ For example, on a *nix system, if intern was cloned to ~/intern:
 
 ## Account Setup
 
-Create a Boss account by going to this address: https://api.theboss.io/token
+Create a Boss account by going to this address: https://api.bossdb.io/token
 
 You will be redirected to the Keycloak login page.  Click on the Register link.  After creating an account, you should be redirected to the token page.  The token displayed in the text box will allow intern to perform operations using your user account.  Place this token in the intern config file (described below).
 
@@ -35,7 +35,7 @@ The first method allows you to directly set up the remote instance from code by 
 
 ```
 config = {"protocol": "https",
-          "host": "api.theBoss.io",
+          "host": "api.bossdb.io",
           "token": "mysecrettoken"}
 
 rmt = BossRemote(config)
@@ -78,17 +78,17 @@ The example below is taken from [https://github.com/jhuapl-boss/intern/blob/mast
 #
 [Project Service]
 protocol = https
-host = api.theboss.io
+host = api.bossdb.io
 token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
 
 [Metadata Service]
 protocol = https
-host = api.theboss.io
+host = api.bossdb.io
 token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
 
 [Volume Service]
 protocol = https
-host = api.theboss.io
+host = api.bossdb.io
 token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
 ```
 
@@ -101,7 +101,7 @@ Alternatively, you can simply specify a single section that will be used for all
 #
 [Default]
 protocol = https
-host = api.theboss.io
+host = api.bossdb.io
 token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
 ```
 
@@ -121,7 +121,7 @@ Lastly, you can configure intern using environment variables as shown below:
 
 ```bash
 export INTERN_PROTOCOL=https
-export INTERN_HOST=api.theboss.io
+export INTERN_HOST=api.bossdb.io
 export INTERN_TOKEN=b1f674ec9cca51a8c21375da153d52322bfc6e3f
 ```
 
