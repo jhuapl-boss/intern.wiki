@@ -107,7 +107,7 @@ token = b1f674ec9cca51a8c21375da153d52322bfc6e3f
 
 
 ### Default Configuration File
-You can optionally place your configuration file at `~/.intern/intern.cfg` and the `Remote` class will automatically load it.
+You can optionally place your configuration file at `~/.intern/intern.cfg` and the `Remote` class will automatically load it. If you are on Windows, this path is `C:\Users\[username]\.intern\intern.cfg`.
 
 ```python
 from intern.remote.boss import BossRemote
