@@ -21,7 +21,7 @@ For example, on a *nix system, if intern was cloned to ~/intern:
 
 ## Account Setup
 
-Create a Boss account by going to this address: https://api.bossdb.io/token
+Create a Boss account by going to this address: https://api.bossdb.io/
 
 You will be redirected to the Keycloak login page.  Click on the Register link.  After creating an account, you should be redirected to the token page.  The token displayed in the text box will allow intern to perform operations using your user account.  Place this token in the intern config file (described below).
 
